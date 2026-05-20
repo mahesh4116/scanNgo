@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FAFAFA">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:background="#FFFFFF"
+        android:elevation="4dp">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:text="←"
+            android:textSize="20sp"
+            android:textColor="#1A1A1A"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Checkout"
+            android:textSize="17sp"
+            android:textColor="#1A1A1A"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"/>
+
+        <TextView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:text="🔒"
+            android:textSize="18sp"
+            android:gravity="center"/>
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Order Summary Card -->
+            <androidx.cardview.widget.CardView
+                xmlns:app2="http://schemas.android.com/apk/res-auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app2:cardCornerRadius="14dp"
+                app2:cardElevation="3dp"
+                app2:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:id="@+id/tvCheckoutStoreName" android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="📍 Store Name"
+                            android:textSize="13sp" android:textColor="#1A1A1A"
+                            android:fontFamily="@font/poppins_bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="In-store pickup" android:textSize="11sp"
+                            android:textColor="#00C851" android:background="@drawable/bg_status_open"
+                            android:paddingHorizontal="8dp" android:paddingVertical="3dp"
+                            android:fontFamily="@font/poppins_bold"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="12dp"
+                        android:gravity="center_vertical">
+                        <TextView android:id="@+id/tvCheckoutItemsSummary" android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="0 items"
+                            android:textSize="13sp" android:textColor="#757575"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="▾" android:textSize="16sp" android:textColor="#FF6500"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#F0F0F0" android:layout_marginBottom="10dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Subtotal"
+                            android:textSize="13sp" android:textColor="#757575"/>
+                        <TextView android:id="@+id/tvCheckoutSubtotal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="₹0" android:textSize="13sp" android:textColor="#1A1A1A"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Store Discount (10%)"
+                            android:textSize="13sp" android:textColor="#757575"/>
+                        <TextView android:id="@+id/tvCheckoutDiscount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="−₹0" android:textSize="13sp" android:textColor="#00C851"
+                            android:fontFamily="@font/poppins_bold"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="GST (18%)"
+                            android:textSize="13sp" android:textColor="#757575"/>
+                        <TextView android:id="@+id/tvCheckoutTaxGst" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="+₹0" android:textSize="13sp" android:textColor="#9C27B0"
+                            android:fontFamily="@font/poppins_bold"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#EEEEEE" android:layout_marginBottom="10dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Total"
+                            android:textSize="15sp" android:textColor="#1A1A1A"
+                            android:fontFamily="@font/poppins_bold"/>
+                        <TextView android:id="@+id/tvCheckoutTotal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="₹0" android:textSize="18sp" android:textColor="#FF6500"
+                            android:fontFamily="@font/poppins_bold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Payment Method Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choose Payment Method"
+                android:textSize="15sp"
+                android:textColor="#1A1A1A"
+                android:fontFamily="@font/poppins_bold"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- UPI Card (selected) -->
+            <androidx.cardview.widget.CardView
+                xmlns:app3="http://schemas.android.com/apk/res-auto"
+                android:id="@+id/cardUPI"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app3:cardCornerRadius="14dp"
+                app3:cardElevation="3dp"
+                app3:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="⦿" android:textSize="18sp" android:textColor="#FF6500"
+                            android:layout_marginEnd="10dp"/>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="UPI Payment" android:textSize="14sp"
+                                android:textColor="#1A1A1A" android:fontFamily="@font/poppins_bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Google Pay · PhonePe · Paytm"
+                                android:textSize="11sp" android:textColor="#9E9E9E"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Instant · Free" android:textSize="10sp"
+                            android:textColor="#00C851" android:background="@drawable/bg_status_open"
+                            android:paddingHorizontal="6dp" android:paddingVertical="2dp"
+                            android:fontFamily="@font/poppins_bold"/>
+                    </LinearLayout>
+
+                    <!-- UPI apps row -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_peach_card" android:padding="10dp">
+                        <TextView android:layout_width="0dp" android:layout_height="36dp"
+                            android:layout_weight="1" android:text="GPay" android:textSize="12sp"
+                            android:textColor="#FF6500" android:fontFamily="@font/poppins_bold"
+                            android:gravity="center" android:background="@drawable/bg_store_card_normal"
+                            android:layout_marginEnd="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_height="36dp"
+                            android:layout_weight="1" android:text="PhonePe" android:textSize="12sp"
+                            android:textColor="#5F259F" android:fontFamily="@font/poppins_bold"
+                            android:gravity="center" android:background="@drawable/bg_store_card_normal"
+                            android:layout_marginHorizontal="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_height="36dp"
+                            android:layout_weight="1" android:text="Paytm" android:textSize="12sp"
+                            android:textColor="#002970" android:fontFamily="@font/poppins_bold"
+                            android:gravity="center" android:background="@drawable/bg_store_card_normal"
+                            android:layout_marginStart="4dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Wallet Card -->
+            <androidx.cardview.widget.CardView
+                xmlns:app4="http://schemas.android.com/apk/res-auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app4:cardCornerRadius="14dp"
+                app4:cardElevation="3dp"
+                app4:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:padding="14dp">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp"
+                        android:text="👛" android:textSize="18sp" android:gravity="center"
+                        android:background="@drawable/bg_peach_card" android:layout_marginEnd="10dp"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Scan N Go Wallet" android:textSize="14sp"
+                            android:textColor="#1A1A1A" android:fontFamily="@font/poppins_bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Balance: ₹356.50" android:textSize="12sp"
+                            android:textColor="#00C851"/>
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="44dp"
+                        android:layout_height="24dp"
+                        android:text="ON"
+                        android:textSize="11sp"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="@font/poppins_bold"
+                        android:gravity="center"
+                        android:background="@drawable/bg_pill_orange"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Coupon Strip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_status_open"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="🎉 Coupon SCANGO20 applied! You save ₹20"
+                    android:textSize="12sp" android:textColor="#1A7A32"
+                    android:fontFamily="@font/poppins_bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="✓" android:textSize="16sp" android:textColor="#00C851"/>
+            </LinearLayout>
+
+            <!-- Security Badges -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="8dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="🔒 256-bit SSL"
+                    android:textSize="10sp" android:textColor="#9E9E9E" android:gravity="center"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="🛡️ PCI Compliant"
+                    android:textSize="10sp" android:textColor="#9E9E9E" android:gravity="center"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="✓ RBI Approved"
+                    android:textSize="10sp" android:textColor="#9E9E9E" android:gravity="center"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Pay Button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#FFFFFF"
+        android:elevation="8dp">
+
+        <TextView
+            android:id="@+id/btnPayNow"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Pay ₹160 Securely →"
+            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"
+            android:background="@drawable/bg_orange_gradient"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔒 Your payment is 100% secure"
+            android:textSize="11sp"
+            android:textColor="#9E9E9E"
+            android:layout_gravity="center"
+            android:layout_marginTop="6dp"/>
+    </LinearLayout>
+</LinearLayout>
