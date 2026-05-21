@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvRestockTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Restock Product"
+        android:textSize="18sp"
+        android:textColor="#000000"
+        android:fontFamily="@font/poppins_bold" />
+
+    <TextView
+        android:id="@+id/tvRestockProductSub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Update current stock quantity"
+        android:textSize="13sp"
+        android:textColor="#757575"
+        android:fontFamily="@font/poppins_regular"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="New Quantity *"
+        android:textSize="12sp"
+        android:textColor="#757575"
+        android:fontFamily="@font/poppins_bold" />
+
+    <EditText
+        android:id="@+id/etRestockQty"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_edit_text"
+        android:hint="Enter total stock quantity"
+        android:inputType="number"
+        android:paddingHorizontal="16dp"
+        android:textSize="14sp"
+        android:fontFamily="@font/poppins_regular"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="24dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRestockCancel"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:textColor="#757575"
+            android:fontFamily="@font/poppins_bold"
+            android:textAllCaps="false"
+            android:layout_marginEnd="8dp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRestockUpdate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_button_orange"
+            android:text="Update Stock"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/poppins_bold"
+            android:textAllCaps="false"
+            android:paddingHorizontal="16dp" />
+    </LinearLayout>
+</LinearLayout>
