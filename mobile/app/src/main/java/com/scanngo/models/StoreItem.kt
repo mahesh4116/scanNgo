@@ -1,7 +1,7 @@
 package com.scanngo.models
 
 data class StoreItem(
-    val id: Int,
+    val id: String,
     val name: String,
     val area: String,
     val distance: String,
@@ -10,3 +10,4 @@ data class StoreItem(
     val isOpen: Boolean = true,
     val tags: List<String> = listOf("Grocery", "Fresh")
 )
+

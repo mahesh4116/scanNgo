@@ -26,6 +26,8 @@ class CartActivity : AppCompatActivity() {
     private lateinit var scrollCartContent: NestedScrollView
     private lateinit var llEmptyCart: LinearLayout
     private lateinit var llBottomPay: LinearLayout
+    private lateinit var tvCartCount: TextView
+    private lateinit var tvSubtotalTitle: TextView
     private lateinit var tvSubtotal: TextView
     private lateinit var tvStoreDiscount: TextView
     private lateinit var tvTaxGst: TextView
@@ -41,6 +43,8 @@ class CartActivity : AppCompatActivity() {
         scrollCartContent = findViewById(R.id.scrollCartContent)
         llEmptyCart      = findViewById(R.id.llEmptyCart)
         llBottomPay      = findViewById(R.id.llBottomPay)
+        tvCartCount      = findViewById(R.id.tvCartCount)
+        tvSubtotalTitle  = findViewById(R.id.tvSubtotalTitle)
         tvSubtotal       = findViewById(R.id.tvSubtotal)
         tvStoreDiscount  = findViewById(R.id.tvStoreDiscount)
         tvTaxGst         = findViewById(R.id.tvTaxGst)
@@ -89,6 +93,10 @@ class CartActivity : AppCompatActivity() {
             scrollCartContent.visibility = if (isEmpty) View.GONE else View.VISIBLE
             llEmptyCart.visibility       = if (isEmpty) View.VISIBLE else View.GONE
             llBottomPay.visibility       = if (isEmpty) View.GONE else View.VISIBLE
+
+            val totalItems = items.sumOf { it.quantity }
+            tvCartCount.text = "$totalItems ${if (totalItems == 1) "item" else "items"}"
+            tvSubtotalTitle.text = "Subtotal ($totalItems ${if (totalItems == 1) "item" else "items"})"
         }
 
         // Observe totals

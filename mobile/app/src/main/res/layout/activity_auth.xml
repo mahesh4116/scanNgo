@@ -192,6 +192,7 @@
                 android:background="#FFFFFF">
 
                 <TextView
+                    android:id="@+id/tvAuthTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Login to continue"
@@ -199,8 +200,219 @@
                     android:textColor="#000000"
                     android:fontFamily="@font/poppins_bold"/>
 
+                <!-- Customer vs Store Owner Tab Selector -->
+                <LinearLayout
+                    android:id="@+id/containerRoleToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_edit_text"
+                    android:padding="2dp">
+                    
+                    <TextView
+                        android:id="@+id/btnRoleCustomer"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="Customer"
+                        android:gravity="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/poppins_bold"
+                        android:background="@drawable/bg_button_orange"/>
+
+                    <TextView
+                        android:id="@+id/btnRoleStore"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="Store Partner"
+                        android:gravity="center"
+                        android:textColor="#5A5A5A"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:background="@android:color/transparent"/>
+                </LinearLayout>
+
+                <!-- Full Name Input (Signup only) -->
+                <LinearLayout
+                    android:id="@+id/containerFullName"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_edit_text"
+                    android:paddingHorizontal="16dp"
+                    android:visibility="gone">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_person"
+                        app:tint="#5A5A5A"/>
+                    
+                    <EditText
+                        android:id="@+id/etFullName"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="12dp"
+                        android:background="@null"
+                        android:hint="Full Name"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:textColorHint="#9E9E9E"/>
+                </LinearLayout>
+
+                <!-- Phone Input (Signup only) -->
+                <LinearLayout
+                    android:id="@+id/containerPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_edit_text"
+                    android:paddingHorizontal="16dp"
+                    android:visibility="gone">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_phone"
+                        app:tint="#5A5A5A"/>
+                    
+                    <EditText
+                        android:id="@+id/etPhone"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="12dp"
+                        android:background="@null"
+                        android:hint="Phone Number"
+                        android:inputType="phone"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:textColorHint="#9E9E9E"/>
+                </LinearLayout>
+
+                <!-- Store Details (Store Owner Signup only) -->
+                <LinearLayout
+                    android:id="@+id/containerStoreDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- Store Name -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_edit_text"
+                        android:paddingHorizontal="16dp">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="#5A5A5A"/>
+                        <EditText
+                            android:id="@+id/etStoreName"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:background="@null"
+                            android:hint="Store Name"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColorHint="#9E9E9E"/>
+                    </LinearLayout>
+
+                    <!-- Store Address -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_edit_text"
+                        android:paddingHorizontal="16dp">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="#5A5A5A"/>
+                        <EditText
+                            android:id="@+id/etStoreAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:background="@null"
+                            android:hint="Store Address"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColorHint="#9E9E9E"/>
+                    </LinearLayout>
+
+                    <!-- Store City -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_edit_text"
+                        android:paddingHorizontal="16dp">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_home"
+                            app:tint="#5A5A5A"/>
+                        <EditText
+                            android:id="@+id/etStoreCity"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:background="@null"
+                            android:hint="City"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColorHint="#9E9E9E"/>
+                    </LinearLayout>
+
+                    <!-- Store Pincode -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_edit_text"
+                        android:paddingHorizontal="16dp">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_lock"
+                            app:tint="#5A5A5A"/>
+                        <EditText
+                            android:id="@+id/etStorePincode"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="12dp"
+                            android:background="@null"
+                            android:hint="Pincode"
+                            android:inputType="number"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColorHint="#9E9E9E"/>
+                    </LinearLayout>
+                </LinearLayout>
+
                 <!-- Mobile / Email Input -->
                 <LinearLayout
+                    android:id="@+id/containerMobileEmail"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:orientation="horizontal"
@@ -221,7 +433,8 @@
                         android:layout_height="match_parent"
                         android:layout_marginStart="12dp"
                         android:background="@null"
-                        android:hint="Mobile Number / Email"
+                        android:hint="Mobile Number"
+                        android:inputType="phone"
                         android:textSize="14sp"
                         android:fontFamily="@font/poppins_regular"
                         android:textColorHint="#9E9E9E"/>
@@ -257,9 +470,13 @@
                         android:textColorHint="#9E9E9E"/>
 
                     <ImageView
+                        android:id="@+id/ivTogglePassword"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@drawable/ic_eye"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
                         app:tint="#5A5A5A"/>
                 </LinearLayout>
 
@@ -285,6 +502,19 @@
                     android:textSize="16sp"
                     android:fontFamily="@font/poppins_bold"
                     android:textAllCaps="false"/>
+
+                <!-- Toggle Mode Button -->
+                <TextView
+                    android:id="@+id/tvToggleAuthMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="Don't have an account? Sign Up"
+                    android:textColor="#FF8C00"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:padding="8dp"
+                    android:layout_marginTop="12dp"/>
 
                 <!-- OR Divider -->
                 <LinearLayout

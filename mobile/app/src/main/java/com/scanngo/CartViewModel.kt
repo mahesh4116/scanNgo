@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 class CartViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = CartRepository(application)
+    private val cartApiRepository = com.scanngo.repository.CartApiRepository()
 
     private val _cartItems = MutableLiveData<List<CartEntity>>()
     val cartItems: LiveData<List<CartEntity>> = _cartItems
@@ -70,6 +71,10 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
             if (newQty > 0) {
                 item.quantity = newQty
                 repository.updateCartItem(item)
+
+                item.cartItemId?.let { cartItemId ->
+                    cartApiRepository.updateItem(cartItemId, newQty)
+                }
             }
         }
     }
@@ -78,6 +83,10 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             lastDeletedItem = item.copy()
             repository.deleteCartItem(item)
+
+            item.cartItemId?.let { cartItemId ->
+                cartApiRepository.removeItem(cartItemId)
+            }
         }
     }
 
@@ -85,6 +94,18 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
         val itemToRestore = lastDeletedItem
         if (itemToRestore != null) {
             viewModelScope.launch {
+                val store = AppState.selectedStore
+                if (store != null) {
+                    val result = cartApiRepository.addItem(
+                        productId = itemToRestore.productId,
+                        storeId = store.id,
+                        quantity = itemToRestore.quantity
+                    )
+                    if (result.isSuccess) {
+                        val summary = result.getOrNull()
+                        itemToRestore.cartItemId = summary?.items?.find { it.product_id == itemToRestore.productId }?.id
+                    }
+                }
                 repository.insertCartItem(itemToRestore)
                 lastDeletedItem = null
             }

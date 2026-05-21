@@ -7,20 +7,25 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.scanngo.models.CartEntity
 import com.scanngo.models.CartRepository
+import com.scanngo.repository.CartApiRepository
+import com.scanngo.repository.ProductRepository
 import kotlinx.coroutines.launch
 
 data class DummyProduct(
+    val id: String,
     val barcode: String,
     val name: String,
     val price: Double,
     val weight: String,
     val category: String,
-    val imageResId: Int
+    val imageUrl: String?
 )
 
 class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository = CartRepository(application)
+    private val localCartRepository = CartRepository(application)
+    private val productRepository = ProductRepository()
+    private val cartApiRepository = CartApiRepository()
 
     private val _scannedProduct = MutableLiveData<DummyProduct?>()
     val scannedProduct: LiveData<DummyProduct?> = _scannedProduct
@@ -31,45 +36,75 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     private val _cartAdditionSuccess = MutableLiveData<String?>()
     val cartAdditionSuccess: LiveData<String?> = _cartAdditionSuccess
 
-    // Local product mapping
-    private val productMap = mapOf(
-        "8901030865701" to DummyProduct("8901030865701", "Coca Cola 600ml", 42.0, "600ml", "Beverages", R.drawable.img_hero_poster),
-        "8901491101634" to DummyProduct("8901491101634", "Lays Classic Chips", 20.0, "200g", "Snacks", R.drawable.img_hero_poster),
-        "8901262010015" to DummyProduct("8901262010015", "Amul Taaza Milk 1L", 60.0, "1L Packet", "Dairy", R.drawable.img_hero_poster),
-        "8901725132274" to DummyProduct("8901725132274", "Tata Salt 1kg", 18.0, "1kg", "Grocery", R.drawable.img_hero_poster)
-    )
-
     fun onBarcodeScanned(barcode: String) {
-        val product = productMap[barcode]
-        if (product != null) {
-            _scannedProduct.postValue(product)
-        } else {
-            _scanError.postValue("Product not available in selected store")
+        val store = AppState.selectedStore
+        if (store == null) {
+            _scanError.postValue("Please select a store first")
+            return
+        }
+
+        viewModelScope.launch {
+            val result = productRepository.scanBarcode(barcode, store.id)
+            if (result.isSuccess && result.getOrNull() != null) {
+                val apiProduct = result.getOrNull()!!
+                val mappedProduct = DummyProduct(
+                    id = apiProduct.id,
+                    barcode = apiProduct.barcode,
+                    name = apiProduct.product_name,
+                    price = apiProduct.price,
+                    weight = apiProduct.description ?: "Item",
+                    category = apiProduct.category,
+                    imageUrl = apiProduct.product_image
+                )
+                _scannedProduct.postValue(mappedProduct)
+            } else {
+                _scanError.postValue("Product not available in this store")
+            }
         }
     }
 
     fun addToCart(product: DummyProduct, quantity: Int) {
         val store = AppState.selectedStore ?: return
         viewModelScope.launch {
-            val existingItem = repository.getCartItemByBarcode(product.barcode, store.id.toString())
+            // 1. Sync with API Backend Cart
+            val result = cartApiRepository.addItem(
+                productId = product.id,
+                storeId = store.id,
+                quantity = quantity
+            )
+
+            val backendCartItemId = if (result.isSuccess) {
+                val summary = result.getOrNull()
+                summary?.items?.find { it.product_id == product.id }?.id
+            } else {
+                null
+            }
+
+            // 2. Insert/Update local Room DB for offline cache support
+            val existingItem = localCartRepository.getCartItemByBarcode(product.barcode, store.id)
             if (existingItem != null) {
                 existingItem.quantity += quantity
-                repository.updateCartItem(existingItem)
+                if (backendCartItemId != null) {
+                    existingItem.cartItemId = backendCartItemId
+                }
+                localCartRepository.updateCartItem(existingItem)
             } else {
                 val newItem = CartEntity(
-                    productId = product.barcode.hashCode(),
+                    productId = product.id,
                     productName = product.name,
                     productPrice = product.price,
-                    productImage = product.imageResId,
+                    productImage = product.imageUrl,
                     productCategory = product.category,
                     productBarcode = product.barcode,
                     quantity = quantity,
-                    storeId = store.id.toString(),
+                    storeId = store.id,
                     storeName = store.name,
-                    timestamp = System.currentTimeMillis()
+                    timestamp = System.currentTimeMillis(),
+                    cartItemId = backendCartItemId
                 )
-                repository.insertCartItem(newItem)
+                localCartRepository.insertCartItem(newItem)
             }
+
             _cartAdditionSuccess.postValue("${product.name} ($quantity) added to cart!")
             _scannedProduct.postValue(null) // Reset popup state
         }

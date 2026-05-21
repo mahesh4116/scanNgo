@@ -96,15 +96,13 @@
                         android:gravity="center"
                         android:padding="12dp">
 
-                        <TextView
+                        <ImageView
+                            android:id="@+id/ivExitPassQR"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="@drawable/bg_dark_gradient"
-                            android:text="▓▓▓▓▓▓▓\n▓     ▓\n▓  ◼  ▓\n▓     ▓\n▓▓▓▓▓▓▓"
-                            android:textColor="#FFFFFF"
-                            android:textSize="16sp"
-                            android:gravity="center"
-                            android:fontFamily="monospace"/>
+                            android:scaleType="fitCenter"
+                            android:background="#FFFFFF"
+                            android:padding="8dp"/>
                     </LinearLayout>
 
                     <TextView

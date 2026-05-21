@@ -7,6 +7,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.scanngo.R
 import com.scanngo.models.CartEntity
 
@@ -48,7 +49,13 @@ class CartAdapter(
         holder.tvWeight.text = "${item.productCategory} · ₹${item.productPrice.toInt()} each"
         holder.tvPrice.text = "₹${(item.productPrice * item.quantity).toInt()}"
         holder.tvQty.text = item.quantity.toString()
-        holder.ivProductImage.setImageResource(item.productImage)
+        
+        holder.ivProductImage.load(item.productImage) {
+            placeholder(R.drawable.img_hero_poster)
+            error(R.drawable.img_hero_poster)
+        }
+
+
 
         holder.btnMinus.setOnClickListener {
             if (item.quantity > 1) {

@@ -63,7 +63,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: runtime
     container_name: scanngo_api
     restart: always
     networks:

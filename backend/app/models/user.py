@@ -18,6 +18,7 @@ class User(Base):
     profile_image: Mapped[str | None] = mapped_column(String(500), nullable=True)
     loyalty_points: Mapped[int] = mapped_column(default=0, nullable=False)
     wallet_balance: Mapped[float] = mapped_column(Numeric(10, 2), default=0.0, nullable=False)
+    role: Mapped[str] = mapped_column(String(20), default="customer", nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     is_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
@@ -29,3 +30,4 @@ class User(Base):
     ai_chats = relationship("AiChatHistory", back_populates="user", cascade="all, delete-orphan")
     loyalty_transactions = relationship("LoyaltyTransaction", back_populates="user")
     fraud_events = relationship("FraudEvent", back_populates="user")
+    stores = relationship("Store", back_populates="owner", cascade="all, delete-orphan")

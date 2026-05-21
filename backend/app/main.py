@@ -7,7 +7,7 @@ from slowapi.errors import RateLimitExceeded
 from contextlib import asynccontextmanager
 
 from app.core.config import settings
-from app.api.v1 import auth, users, stores, products, cart, orders, ai, loyalty, admin, fraud
+from app.api.v1 import auth, users, stores, products, cart, orders, ai, loyalty, admin, fraud, merchant
 
 # ── Rate Limiter ──────────────────────────────────────────────────────────────
 limiter = Limiter(key_func=get_remote_address)
@@ -74,6 +74,7 @@ app.include_router(ai.router,       prefix=PREFIX)
 app.include_router(loyalty.router,  prefix=PREFIX)
 app.include_router(admin.router,    prefix=PREFIX)   # ← NEW: Admin APIs
 app.include_router(fraud.router,    prefix=PREFIX)   # ← NEW: Fraud Detection APIs
+app.include_router(merchant.router, prefix=PREFIX)
 
 
 # ── Global Error Handler ──────────────────────────────────────────────────────

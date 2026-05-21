@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [CartEntity::class], version = 1, exportSchema = false)
+@Database(entities = [CartEntity::class], version = 2, exportSchema = false)
 abstract class CartDatabase : RoomDatabase() {
 
     abstract fun cartDao(): CartDao
@@ -20,7 +20,8 @@ abstract class CartDatabase : RoomDatabase() {
                     context.applicationContext,
                     CartDatabase::class.java,
                     "scanngo_cart_db"
-                ).build()
+                ).fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }

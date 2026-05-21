@@ -2,9 +2,12 @@ package com.scanngo
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.scanngo.data.SessionManager
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class EnterActivity : AppCompatActivity() {
 
@@ -12,10 +15,22 @@ class EnterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_enter)
 
-        // Delay for 3 seconds (3000 milliseconds) then navigate to AuthActivity
-        Handler(Looper.getMainLooper()).postDelayed({
-            startActivity(Intent(this, AuthActivity::class.java))
+        lifecycleScope.launch {
+            delay(1500)
+            val isLoggedIn = SessionManager.isLoggedInFlow.first()
+            if (isLoggedIn) {
+                val role = SessionManager.getRole()
+                val targetActivity = if (role == "store_owner") {
+                    StorePortalActivity::class.java
+                } else {
+                    MainActivity::class.java
+                }
+                startActivity(Intent(this@EnterActivity, targetActivity))
+            } else {
+                startActivity(Intent(this@EnterActivity, AuthActivity::class.java))
+            }
             finish()
-        }, 1000)
+        }
     }
 }
+

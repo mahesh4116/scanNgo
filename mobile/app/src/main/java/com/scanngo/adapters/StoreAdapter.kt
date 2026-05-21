@@ -74,4 +74,14 @@ class StoreAdapter(
     }
 
     override fun getItemCount() = stores.size
+
+    fun selectStoreById(storeId: String) {
+        val index = stores.indexOfFirst { it.id == storeId }
+        if (index != -1 && index != selectedPosition) {
+            val prev = selectedPosition
+            selectedPosition = index
+            notifyItemChanged(prev)
+            notifyItemChanged(selectedPosition)
+        }
+    }
 }

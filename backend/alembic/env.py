@@ -39,7 +39,7 @@ target_metadata = Base.metadata
 # Alembic uses the SYNC psycopg2 driver (not asyncpg).
 _db_url = os.environ.get(
     "DATABASE_URL_SYNC",
-    config.get_main_option("sqlalchemy.url", fallback=""),
+    config.get_main_option("sqlalchemy.url") or "",
 )
 if _db_url:
     config.set_main_option("sqlalchemy.url", _db_url)

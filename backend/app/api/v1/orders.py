@@ -76,6 +76,14 @@ async def place_order(
         product = prod_res.scalar_one_or_none()
         if not product:
             raise HTTPException(status_code=400, detail=f"Product {ci.product_id} not found")
+        if product.stock_quantity < ci.quantity:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Insufficient stock for '{product.product_name}'. Available: {product.stock_quantity}, requested: {ci.quantity}"
+            )
+        # Decrement stock
+        product.stock_quantity -= ci.quantity
+        
         line = float(ci.unit_price) * ci.quantity
         gst = line * float(product.gst_percentage) / 100
         subtotal += line

@@ -64,6 +64,33 @@ async def nearest_stores(
     return nearby
 
 
+@router.get("/nearby", response_model=list[StoreResponse])
+async def nearby_stores(
+    lat: float = Query(..., description="User latitude"),
+    lng: float = Query(..., description="User longitude"),
+    radius_km: float = Query(50.0, description="Search radius in km"),
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(select(Store).where(Store.status == "open"))
+    stores = result.scalars().all()
+
+    nearby = []
+    for s in stores:
+        dist = _haversine_km(lat, lng, float(s.latitude), float(s.longitude))
+        if dist <= radius_km:
+            nearby.append(
+                StoreResponse(
+                    **{col: getattr(s, col) for col in ["id","store_name","address","city",
+                       "latitude","longitude","store_image","status"]},
+                    opening_time=str(s.opening_time),
+                    closing_time=str(s.closing_time),
+                    distance_km=round(dist, 2),
+                )
+            )
+    nearby.sort(key=lambda x: x.distance_km or 9999)
+    return nearby
+
+
 @router.get("/{store_id}", response_model=StoreResponse)
 async def get_store(store_id: str, db: AsyncSession = Depends(get_db)):
     import uuid

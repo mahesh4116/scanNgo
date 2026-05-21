@@ -6,13 +6,18 @@ from datetime import datetime
 # ── Auth ──────────────────────────────────────────────────────────────────────
 class SignupRequest(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=100)
-    email: EmailStr
+    email: EmailStr | None = None
     phone: str = Field(..., pattern=r"^\+?[0-9]{10,15}$")
     password: str = Field(..., min_length=8)
+    role: str = "customer"
+    store_name: str | None = None
+    address: str | None = None
+    city: str | None = None
+    pincode: str | None = None
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    phone: str
     password: str
 
 
@@ -22,6 +27,7 @@ class TokenResponse(BaseModel):
     token_type: str = "bearer"
     user_id: str
     full_name: str
+    role: str
 
 
 class RefreshRequest(BaseModel):
@@ -108,7 +114,7 @@ class ProductCreateRequest(BaseModel):
     mrp: float = Field(..., gt=0)
     stock_quantity: int = Field(0, ge=0)
     gst_percentage: float = Field(18.0, ge=0, le=100)
-    store_id: uuid.UUID
+    store_id: uuid.UUID | None = None
 
 
 # ── Cart ──────────────────────────────────────────────────────────────────────

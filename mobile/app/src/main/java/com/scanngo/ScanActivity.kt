@@ -4,6 +4,7 @@ import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
+import coil.load
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.ToneGenerator
@@ -88,8 +89,9 @@ class ScanActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
+        val isMerchantScan = intent.getBooleanExtra("IS_MERCHANT_SCAN", false)
         // Store Selection Validation Check on startup
-        if (AppState.selectedStore == null) {
+        if (!isMerchantScan && AppState.selectedStore == null) {
             Toast.makeText(this, "Please select nearest store first", Toast.LENGTH_LONG).show()
             startActivity(Intent(this, StoreSelectionActivity::class.java))
             finish()
@@ -106,6 +108,23 @@ class ScanActivity : AppCompatActivity() {
         setupObservers()
         startLaserAnimation()
         checkCameraPermissions()
+    }
+
+    private fun handleBarcodeDetected(barcode: String) {
+        val isMerchantScan = intent.getBooleanExtra("IS_MERCHANT_SCAN", false)
+        if (isMerchantScan) {
+            if (!isScanningPaused) {
+                isScanningPaused = true
+                triggerVibrateAndBeep()
+                val resultIntent = Intent().apply {
+                    putExtra("SCANNED_BARCODE", barcode)
+                }
+                setResult(RESULT_OK, resultIntent)
+                finish()
+            }
+        } else {
+            viewModel.onBarcodeScanned(barcode)
+        }
     }
 
     private fun initViews() {
@@ -139,7 +158,7 @@ class ScanActivity : AppCompatActivity() {
         findViewById<AppCompatButton>(R.id.btnSimulateScan).setOnClickListener {
             val barcode = etBarcodeSim.text.toString().trim()
             if (barcode.isNotEmpty()) {
-                viewModel.onBarcodeScanned(barcode)
+                handleBarcodeDetected(barcode)
                 etBarcodeSim.text.clear()
             } else {
                 Toast.makeText(this, "Please enter a valid barcode to test", Toast.LENGTH_SHORT).show()
@@ -183,7 +202,10 @@ class ScanActivity : AppCompatActivity() {
                 tvPopupProductName.text = product.name
                 tvPopupWeight.text = product.weight
                 tvPopupPrice.text = "₹${product.price.toInt()}"
-                ivPopupProductImage.setImageResource(product.imageResId)
+                ivPopupProductImage.load(product.imageUrl) {
+                    placeholder(R.drawable.img_hero_poster)
+                    error(R.drawable.img_hero_poster)
+                }
                 
                 triggerVibrateAndBeep()
                 cardProductPopup.visibility = View.VISIBLE
@@ -261,7 +283,7 @@ class ScanActivity : AppCompatActivity() {
             imageAnalysis.setAnalyzer(cameraExecutor, BarcodeAnalyzer(barcodeScanner) { barcode ->
                 if (!isScanningPaused) {
                     runOnUiThread {
-                        viewModel.onBarcodeScanned(barcode)
+                        handleBarcodeDetected(barcode)
                     }
                 }
             })

@@ -3,17 +3,21 @@ package com.scanngo
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.scanngo.models.CartRepository
 import com.scanngo.models.Order
 import com.scanngo.models.OrderStatus
+import com.scanngo.repository.OrderRepository
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 class CheckoutActivity : AppCompatActivity() {
+
+    private val orderRepository = OrderRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +38,7 @@ class CheckoutActivity : AppCompatActivity() {
 
         // Fetch cart data from Room
         lifecycleScope.launch {
-            val storeId = store?.id?.toString() ?: ""
+            val storeId = store?.id ?: ""
             val items = repository.getCartForStoreSync(storeId)
             val itemCount = items.sumOf { it.quantity }
             
@@ -51,31 +55,60 @@ class CheckoutActivity : AppCompatActivity() {
             btnPayNow.text = "Pay ₹${total.toInt()} Securely →"
 
             btnPayNow.setOnClickListener {
+                if (storeId.isEmpty()) {
+                    Toast.makeText(this@CheckoutActivity, "No store selected", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                
+                btnPayNow.isEnabled = false
+                btnPayNow.text = "Processing Order..."
+                
                 lifecycleScope.launch {
-                    // 1. Clear cart in Room
-                    repository.clearCartForStore(storeId)
-
-                    // 2. Add to order history
-                    val orderId = "SNG-${System.currentTimeMillis().toString().takeLast(6)}"
-                    val dateStr = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date())
-                    val newOrder = Order(
-                        id = orderId,
-                        storeName = store?.name ?: "Unknown Store",
-                        date = dateStr,
-                        itemCount = itemCount,
-                        totalAmount = total,
-                        status = OrderStatus.COMPLETED
+                    val result = orderRepository.placeOrder(
+                        storeId = storeId,
+                        paymentMethod = "upi",
+                        loyaltyPointsToRedeem = 0 // default for now
                     )
-                    AppState.ordersList.add(0, newOrder)
+                    
+                    result.onSuccess { orderResponse ->
+                        // 1. Clear cart in Room
+                        repository.clearCartForStore(storeId)
 
-                    // 3. Open QR Exit Pass Activity
-                    startActivity(Intent(this@CheckoutActivity, QRExitPassActivity::class.java).apply {
-                        putExtra("ORDER_ID", orderId)
-                        putExtra("AMOUNT", total)
-                        putExtra("STORE", store?.name ?: "Unknown Store")
-                        putExtra("ITEMS", itemCount)
-                    })
-                    finish()
+                        // 2. Add to order history for compatibility
+                        val status = when (orderResponse.order_status.lowercase()) {
+                            "completed", "paid", "delivered" -> OrderStatus.COMPLETED
+                            "cancelled" -> OrderStatus.CANCELLED
+                            else -> OrderStatus.ACTIVE
+                        }
+                        val dateStr = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date())
+                        val newOrder = Order(
+                            id = orderResponse.order_number,
+                            storeName = store?.name ?: "Scan N Go Store",
+                            date = dateStr,
+                            itemCount = itemCount,
+                            totalAmount = orderResponse.order_total,
+                            status = status
+                        )
+                        AppState.ordersList.add(0, newOrder)
+
+                        // 3. Open QR Exit Pass Activity with dynamic QR token
+                        startActivity(Intent(this@CheckoutActivity, QRExitPassActivity::class.java).apply {
+                            putExtra("ORDER_ID", orderResponse.order_number)
+                            putExtra("AMOUNT", orderResponse.order_total)
+                            putExtra("STORE", store?.name ?: "Scan N Go Store")
+                            putExtra("ITEMS", itemCount)
+                            putExtra("QR_CODE", orderResponse.qr_code ?: orderResponse.id)
+                        })
+                        finish()
+                    }.onFailure { exception ->
+                        btnPayNow.isEnabled = true
+                        btnPayNow.text = "Pay ₹${total.toInt()} Securely →"
+                        Toast.makeText(
+                            this@CheckoutActivity,
+                            "Failed to place order: ${exception.message}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
             }
         }
@@ -83,3 +116,4 @@ class CheckoutActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btnBack).setOnClickListener { finish() }
     }
 }
+
