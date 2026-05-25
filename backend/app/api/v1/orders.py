@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
+from sqlalchemy.orm import selectinload
 from app.db.session import get_db
 from app.api.deps import get_current_user
 from app.models.user import User
@@ -14,7 +15,7 @@ from app.models.product import Product
 from app.models.order import Order, OrderItem
 from app.models.qr_token import QRToken
 from app.models.ai_fraud_loyalty import LoyaltyTransaction
-from app.schemas.schemas import PlaceOrderRequest, OrderResponse, QRValidateRequest, QRValidateResponse
+from app.schemas.schemas import PlaceOrderRequest, OrderResponse, QRValidateRequest, QRValidateResponse, OrderItemResponse
 from app.core.config import settings
 from app.core.redis_client import store_qr_token, validate_and_consume_qr
 
@@ -187,7 +188,15 @@ async def place_order(
         payment_method=order.payment_method,
         order_status=order.order_status,
         qr_code=order.qr_code,
-        items=[],
+        items=[
+            OrderItemResponse(
+                product_name=item.product_name,
+                barcode=item.barcode,
+                quantity=item.quantity,
+                unit_price=float(item.unit_price),
+                line_total=float(item.line_total)
+            ) for item in items
+        ],
         loyalty_points_earned=order.loyalty_points_earned,
         created_at=order.created_at,
     )
@@ -204,6 +213,7 @@ async def order_history(
     result = await db.execute(
         select(Order)
         .where(Order.user_id == current_user.id)
+        .options(selectinload(Order.items))
         .order_by(Order.created_at.desc())
         .offset(offset)
         .limit(limit)
@@ -215,7 +225,16 @@ async def order_history(
             subtotal=float(o.subtotal), gst_amount=float(o.gst_amount),
             discount_amount=float(o.discount_amount), order_total=float(o.order_total),
             payment_status=o.payment_status, payment_method=o.payment_method,
-            order_status=o.order_status, qr_code=o.qr_code, items=[],
+            order_status=o.order_status, qr_code=o.qr_code,
+            items=[
+                OrderItemResponse(
+                    product_name=item.product_name,
+                    barcode=item.barcode,
+                    quantity=item.quantity,
+                    unit_price=float(item.unit_price),
+                    line_total=float(item.line_total)
+                ) for item in o.items
+            ],
             loyalty_points_earned=o.loyalty_points_earned, created_at=o.created_at,
         )
         for o in orders

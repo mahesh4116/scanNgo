@@ -40,6 +40,11 @@ class StorePortalActivity : AppCompatActivity() {
     private val productsList = mutableListOf<ProductResponse>()
 
     private var etBarcodeRef: EditText? = null
+    private var etProductNameRef: EditText? = null
+    private var etCategoryRef: EditText? = null
+    private var etPriceRef: EditText? = null
+    private var etMrpRef: EditText? = null
+    private var lastLookedUpBarcode: String? = null
 
     private val scanBarcodeLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -48,6 +53,7 @@ class StorePortalActivity : AppCompatActivity() {
             val barcode = result.data?.getStringExtra("SCANNED_BARCODE")
             if (!barcode.isNullOrEmpty()) {
                 etBarcodeRef?.setText(barcode)
+                triggerBarcodeLookup(barcode)
             }
         }
     }
@@ -194,7 +200,17 @@ class StorePortalActivity : AppCompatActivity() {
         bottomSheet.setContentView(view)
 
         val etBarcode = view.findViewById<EditText>(R.id.etDialogBarcode)
+        val etProductName = view.findViewById<EditText>(R.id.etDialogProductName)
+        val etCategory = view.findViewById<EditText>(R.id.etDialogCategory)
+        val etPrice = view.findViewById<EditText>(R.id.etDialogPrice)
+        val etMrp = view.findViewById<EditText>(R.id.etDialogMrp)
+
         etBarcodeRef = etBarcode
+        etProductNameRef = etProductName
+        etCategoryRef = etCategory
+        etPriceRef = etPrice
+        etMrpRef = etMrp
+        lastLookedUpBarcode = null
 
         val btnScanBarcode = view.findViewById<View>(R.id.btnDialogScanBarcode)
         btnScanBarcode.setOnClickListener {
@@ -204,13 +220,34 @@ class StorePortalActivity : AppCompatActivity() {
             scanBarcodeLauncher.launch(intent)
         }
 
+        etBarcode.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                val barcode = etBarcode.text.toString().trim()
+                if (barcode.isNotEmpty()) {
+                    triggerBarcodeLookup(barcode)
+                }
+            }
+        }
+
+        etBarcode.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                val barcode = s?.toString()?.trim() ?: ""
+                if (barcode.length == 12 || barcode.length == 13) {
+                    triggerBarcodeLookup(barcode)
+                }
+            }
+        })
+
         bottomSheet.setOnDismissListener {
             etBarcodeRef = null
+            etProductNameRef = null
+            etCategoryRef = null
+            etPriceRef = null
+            etMrpRef = null
+            lastLookedUpBarcode = null
         }
-        val etProductName = view.findViewById<EditText>(R.id.etDialogProductName)
-        val etCategory = view.findViewById<EditText>(R.id.etDialogCategory)
-        val etPrice = view.findViewById<EditText>(R.id.etDialogPrice)
-        val etMrp = view.findViewById<EditText>(R.id.etDialogMrp)
         val etStock = view.findViewById<EditText>(R.id.etDialogStock)
         val btnSave = view.findViewById<View>(R.id.btnDialogSave)
 
@@ -263,6 +300,38 @@ class StorePortalActivity : AppCompatActivity() {
         }
 
         bottomSheet.show()
+    }
+
+    private fun triggerBarcodeLookup(barcode: String) {
+        val cleanBarcode = barcode.trim()
+        if (cleanBarcode.isEmpty() || cleanBarcode == lastLookedUpBarcode) return
+        lastLookedUpBarcode = cleanBarcode
+
+        lifecycleScope.launch {
+            try {
+                val response = ApiClient.apiService.lookupMerchantProduct(cleanBarcode)
+                if (response.isSuccessful && response.body() != null) {
+                    val info = response.body()!!
+                    if (info.product_name.isNotEmpty()) {
+                        etProductNameRef?.setText(info.product_name)
+                    }
+                    if (info.category.isNotEmpty()) {
+                        etCategoryRef?.setText(info.category)
+                    }
+                    info.price?.let {
+                        etPriceRef?.setText(it.toString())
+                    }
+                    info.mrp?.let {
+                        etMrpRef?.setText(it.toString())
+                    }
+                    if (info.product_name.isNotEmpty() || info.category.isNotEmpty()) {
+                        Toast.makeText(this@StorePortalActivity, "Product details auto-filled", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 
     private fun performLogout() {

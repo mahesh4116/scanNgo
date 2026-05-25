@@ -189,3 +189,14 @@ data class ProductCreateRequest(
     val store_id: String? = null
 )
 
+data class ProductLookupResponse(
+    val product_name: String,
+    val category: String,
+    val brand: String? = null,
+    val description: String? = null,
+    val price: Double? = null,
+    val mrp: Double? = null
+)
+
+
+

@@ -131,19 +131,58 @@ def seed():
             ("8901234567915", "Tomato 500g Pack",          "Vegetables","Local","Fresh tomatoes",          30.0,  30.0,  80, 0.0),
         ]
 
+        # A dictionary mapping keywords in product names to high-quality Unsplash product images
+        image_map = {
+            "milk": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=300",
+            "water": "https://images.unsplash.com/photo-1608889175123-8ec330b86f84?auto=format&fit=crop&q=80&w=300",
+            "coca cola": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=300",
+            "red bull": "https://images.unsplash.com/photo-1622543953490-0b70039a4ac5?auto=format&fit=crop&q=80&w=300",
+            "orange": "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&q=80&w=300",
+            "lay's": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&q=80&w=300",
+            "maggi": "https://images.unsplash.com/photo-1612966608967-3079aa741192?auto=format&fit=crop&q=80&w=300",
+            "parle-g": "https://images.unsplash.com/photo-1558961309-dbdf0797375a?auto=format&fit=crop&q=80&w=300",
+            "dark fantasy": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=300",
+            "bhujia": "https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&q=80&w=300",
+            "butter": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&q=80&w=300",
+            "cheese": "https://images.unsplash.com/photo-1528256423244-8a1a9328fdec?auto=format&fit=crop&q=80&w=300",
+            "dahi": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=300",
+            "rice": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=300",
+            "oil": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&q=80&w=300",
+            "salt": "https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&q=80&w=300",
+            "garam masala": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=300",
+            "soap": "https://images.unsplash.com/photo-1607006342411-913f57e24d1d?auto=format&fit=crop&q=80&w=300",
+            "toothpaste": "https://images.unsplash.com/photo-1559599189-fe84dea4eb79?auto=format&fit=crop&q=80&w=300",
+            "shampoo": "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&q=80&w=300",
+            "fries": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=300",
+            "ice cream": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&q=80&w=300",
+            "bread": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=300",
+            "croissant": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=300",
+            "banana": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&q=80&w=300",
+            "tomato": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&q=80&w=300"
+        }
+
         inserted_products = 0
         for store in stores:
             store_id = store["id"]
             for template in product_templates:
                 barcode, name, cat, brand, desc, price, mrp, qty, gst = template
+                
+                # Find matching product image URL
+                name_lower = name.lower()
+                product_image = None
+                for key, url in image_map.items():
+                    if key in name_lower:
+                        product_image = url
+                        break
+
                 session.execute(
                     text("""
                         INSERT INTO products (id, barcode, product_name, category, brand,
                                              description, price, mrp, stock_quantity,
-                                             gst_percentage, store_id, is_active)
+                                             gst_percentage, store_id, is_active, product_image)
                         VALUES (:id, :barcode, :product_name, :category, :brand,
                                 :description, :price, :mrp, :stock_quantity,
-                                :gst_percentage, :store_id, true)
+                                :gst_percentage, :store_id, true, :product_image)
                         ON CONFLICT (barcode, store_id) DO NOTHING
                     """),
                     {
@@ -158,6 +197,7 @@ def seed():
                         "stock_quantity": qty,
                         "gst_percentage": gst,
                         "store_id": store_id,
+                        "product_image": product_image,
                     },
                 )
                 inserted_products += 1

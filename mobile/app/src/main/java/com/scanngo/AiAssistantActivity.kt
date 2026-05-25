@@ -11,11 +11,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.ai.client.generativeai.type.Content
-import com.google.ai.client.generativeai.type.content
 import com.scanngo.adapters.ChatAdapter
 import com.scanngo.models.ChatMessage
-import com.scanngo.services.GeminiApiService
+import com.scanngo.network.ApiClient
+import com.scanngo.network.dto.AiChatRequest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -28,10 +27,10 @@ class AiAssistantActivity : AppCompatActivity() {
     private lateinit var llTyping: LinearLayout
     private lateinit var tvAiStatus: TextView
     private lateinit var chatAdapter: ChatAdapter
-    private lateinit var geminiService: GeminiApiService
 
     private val messages = mutableListOf<ChatMessage>()
-    private val conversationHistory = mutableListOf<Content>()
+    private var sessionId: String? = null
+    private var isRequestInFlight = false
 
     // Debounce job — cancels if user types again quickly
     private var debounceJob: Job? = null
@@ -39,8 +38,6 @@ class AiAssistantActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ai_assistant)
-
-        geminiService = GeminiApiService(getString(R.string.gemini_api_key))
 
         initViews()
         setupChat()
@@ -102,7 +99,7 @@ class AiAssistantActivity : AppCompatActivity() {
         if (msgText.isEmpty()) return
 
         // Block duplicate sends while a request is in flight
-        if (geminiService.isBusy) {
+        if (isRequestInFlight) {
             showTyping(false)
             chatAdapter.addMessage(ChatMessage("⏳ Still working on your last message — please wait!", isUser = false))
             scrollToBottom()
@@ -115,31 +112,43 @@ class AiAssistantActivity : AppCompatActivity() {
         etMessage.setText("")
 
         setUiLoading(true)
+        isRequestInFlight = true
 
         lifecycleScope.launch {
-            val result = geminiService.sendChatMessage(
-                history = conversationHistory.toList(),
-                userMessage = msgText
-            )
+            try {
+                val response = ApiClient.apiService.chatWithAi(
+                    AiChatRequest(
+                        message = msgText,
+                        session_id = sessionId
+                    )
+                )
 
-            setUiLoading(false)
+                setUiLoading(false)
+                isRequestInFlight = false
 
-            result.fold(
-                onSuccess = { response ->
-                    chatAdapter.addMessage(ChatMessage(response, isUser = false))
-                    scrollToBottom()
-
-                    // Update multi-turn history
-                    conversationHistory.add(content("user")  { text(msgText) })
-                    conversationHistory.add(content("model") { text(response) })
-                    // Cap at last 10 turns to keep token usage low
-                    while (conversationHistory.size > 10) conversationHistory.removeAt(0)
-                },
-                onFailure = { error ->
-                    chatAdapter.addMessage(ChatMessage(error.message ?: "Unknown error", isUser = false))
-                    scrollToBottom()
+                if (response.isSuccessful) {
+                    val body = response.body()
+                    if (body != null) {
+                        sessionId = body.session_id
+                        chatAdapter.addMessage(ChatMessage(body.response, isUser = false))
+                    } else {
+                        chatAdapter.addMessage(ChatMessage("❌ Empty response from server", isUser = false))
+                    }
+                } else {
+                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
+                    chatAdapter.addMessage(ChatMessage("❌ Server error: $errorMsg", isUser = false))
                 }
-            )
+            } catch (e: Exception) {
+                setUiLoading(false)
+                isRequestInFlight = false
+                chatAdapter.addMessage(
+                    ChatMessage(
+                        "📡 Network error. Please check your connection and try again.",
+                        isUser = false
+                    )
+                )
+            }
+            scrollToBottom()
         }
     }
 

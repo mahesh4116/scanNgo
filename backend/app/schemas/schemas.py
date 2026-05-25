@@ -258,3 +258,39 @@ class FraudEventResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+# ── AI Recipe Planner DTOs ───────────────────────────────────────────────────
+class RecipePlanRequest(BaseModel):
+    recipe_query: str = Field(..., min_length=2, max_length=200)
+    store_id: str
+
+
+class RecipeIngredientItem(BaseModel):
+    name: str
+    quantity: str
+    available: bool
+    product_id: uuid.UUID | None = None
+    product_name: str | None = None
+    price: float | None = None
+    image: str | None = None
+    barcode: str | None = None
+
+
+class RecipePlanResponse(BaseModel):
+    recipe_name: str
+    description: str
+    prep_time: str
+    cook_time: str
+    instructions: list[str]
+    ingredients: list[RecipeIngredientItem]
+
+
+class ProductLookupResponse(BaseModel):
+    product_name: str
+    category: str
+    brand: str | None = None
+    description: str | None = None
+    price: float | None = None
+    mrp: float | None = None
+

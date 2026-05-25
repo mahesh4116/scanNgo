@@ -355,188 +355,211 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="5"
+                android:orientation="vertical"
                 android:layout_marginTop="20dp">
-                
-                <!-- Action 1: Scan Product -->
-                <LinearLayout
-                    android:id="@+id/llScanProduct"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true">
-                    
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        app:cardBackgroundColor="#FFF3EB">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_qr_code"
-                            app:tint="#FF6500"/>
-                    </androidx.cardview.widget.CardView>
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                <!-- Row 1 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <!-- Action 1: Scan Product -->
+                    <LinearLayout
+                        android:id="@+id/llScanProduct"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Scan Product"
-                        android:textSize="10sp"
-                        android:textColor="#1A1A1A"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
                         android:gravity="center"
-                        android:fontFamily="@font/poppins_bold"
-                        android:layout_marginTop="8dp"/>
+                        android:clickable="true"
+                        android:focusable="true">
+                        
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="#FFF3EB">
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_qr_code"
+                                app:tint="#FF6500"/>
+                        </androidx.cardview.widget.CardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Scan Product"
+                            android:textSize="10sp"
+                            android:textColor="#1A1A1A"
+                            android:gravity="center"
+                            android:fontFamily="@font/poppins_bold"
+                            android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+
+                    <!-- Action 2: My Cart -->
+                    <LinearLayout
+                        android:id="@+id/llMyCart"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:clickable="true"
+                        android:focusable="true">
+                        
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="#FFF3EB">
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_cart"
+                                app:tint="#FF6500"/>
+                        </androidx.cardview.widget.CardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="My Cart"
+                            android:textSize="10sp"
+                            android:textColor="#1A1A1A"
+                            android:gravity="center"
+                            android:fontFamily="@font/poppins_bold"
+                            android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+
+                    <!-- Action 3: Orders -->
+                    <LinearLayout
+                        android:id="@+id/llOrders"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:clickable="true"
+                        android:focusable="true">
+                        
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="#FFF3EB">
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_orders_list"
+                                app:tint="#FF6500"/>
+                        </androidx.cardview.widget.CardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Orders"
+                            android:textSize="10sp"
+                            android:textColor="#1A1A1A"
+                            android:gravity="center"
+                            android:fontFamily="@font/poppins_bold"
+                            android:layout_marginTop="8dp"/>
+                    </LinearLayout>
                 </LinearLayout>
 
-                <!-- Action 2: My Cart -->
+                <!-- Row 2 -->
                 <LinearLayout
-                    android:id="@+id/llMyCart"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true">
-                    
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        app:cardBackgroundColor="#FFF3EB">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_cart"
-                            app:tint="#FF6500"/>
-                    </androidx.cardview.widget.CardView>
+                    android:orientation="horizontal"
+                    android:weightSum="3"
+                    android:layout_marginTop="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <!-- Action 4: Offers -->
+                    <LinearLayout
+                        android:id="@+id/llOffers"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="My Cart"
-                        android:textSize="10sp"
-                        android:textColor="#1A1A1A"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
                         android:gravity="center"
-                        android:fontFamily="@font/poppins_bold"
-                        android:layout_marginTop="8dp"/>
-                </LinearLayout>
+                        android:clickable="true"
+                        android:focusable="true">
+                        
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="#FFF3EB">
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_offers"
+                                app:tint="#FF6500"/>
+                        </androidx.cardview.widget.CardView>
 
-                <!-- Action 3: Orders -->
-                <LinearLayout
-                    android:id="@+id/llOrders"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true">
-                    
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        app:cardBackgroundColor="#FFF3EB">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_orders_list"
-                            app:tint="#FF6500"/>
-                    </androidx.cardview.widget.CardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Offers"
+                            android:textSize="10sp"
+                            android:textColor="#1A1A1A"
+                            android:gravity="center"
+                            android:fontFamily="@font/poppins_bold"
+                            android:layout_marginTop="8dp"/>
+                    </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <!-- Action 5: AI Assistant -->
+                    <LinearLayout
+                        android:id="@+id/llAiAssistant"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Orders"
-                        android:textSize="10sp"
-                        android:textColor="#1A1A1A"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
                         android:gravity="center"
-                        android:fontFamily="@font/poppins_bold"
-                        android:layout_marginTop="8dp"/>
-                </LinearLayout>
+                        android:clickable="true"
+                        android:focusable="true">
+                        
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="#FFF3EB">
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_ai_assistant"
+                                app:tint="#FF6500"/>
+                        </androidx.cardview.widget.CardView>
 
-                <!-- Action 4: Offers -->
-                <LinearLayout
-                    android:id="@+id/llOffers"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true">
-                    
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        app:cardBackgroundColor="#FFF3EB">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_offers"
-                            app:tint="#FF6500"/>
-                    </androidx.cardview.widget.CardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="AI Assistant"
+                            android:textSize="10sp"
+                            android:textColor="#1A1A1A"
+                            android:gravity="center"
+                            android:fontFamily="@font/poppins_bold"
+                            android:layout_marginTop="8dp"/>
+                    </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Offers"
-                        android:textSize="10sp"
-                        android:textColor="#1A1A1A"
-                        android:gravity="center"
-                        android:fontFamily="@font/poppins_bold"
-                        android:layout_marginTop="8dp"/>
-                </LinearLayout>
-
-                <!-- Action 5: AI Assistant -->
-                <LinearLayout
-                    android:id="@+id/llAiAssistant"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:clickable="true"
-                    android:focusable="true">
-                    
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        app:cardBackgroundColor="#FFF3EB">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_ai_assistant"
-                            app:tint="#FF6500"/>
-                    </androidx.cardview.widget.CardView>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="AI Assistant"
-                        android:textSize="10sp"
-                        android:textColor="#1A1A1A"
-                        android:gravity="center"
-                        android:fontFamily="@font/poppins_bold"
-                        android:layout_marginTop="8dp"/>
+                    <!-- Action 6: Spacer to maintain alignment -->
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:visibility="invisible"/>
                 </LinearLayout>
             </LinearLayout>
 

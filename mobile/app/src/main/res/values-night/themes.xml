@@ -3,5 +3,12 @@
     <style name="Base.Theme.ScanNGo" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="android:textColorPrimary">#000000</item>
+        <item name="android:textColorSecondary">#5A5A5A</item>
+        <item name="android:textColorHint">#9E9E9E</item>
+        <item name="colorOnSurface">#000000</item>
+        <item name="colorOnSurfaceVariant">#5A5A5A</item>
+        <item name="android:editTextStyle">@style/AppEditTextStyle</item>
+        <item name="editTextStyle">@style/AppEditTextStyle</item>
     </style>
 </resources>

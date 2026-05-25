@@ -110,9 +110,15 @@ interface ApiService {
         @Body request: ProductCreateRequest
     ): Response<ProductResponse>
 
+    @GET("merchant/products/lookup/{barcode}")
+    suspend fun lookupMerchantProduct(
+        @Path("barcode") barcode: String
+    ): Response<ProductLookupResponse>
+
     @PUT("merchant/products/{product_id}/stock")
     suspend fun updateMerchantStock(
         @Path("product_id") productId: String,
         @Query("quantity") quantity: Int
     ): Response<okhttp3.ResponseBody> // Returns simple status message/object or Unit
+
 }

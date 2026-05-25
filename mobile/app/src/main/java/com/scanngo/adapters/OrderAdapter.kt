@@ -13,8 +13,13 @@ import com.scanngo.R
 import com.scanngo.models.Order
 import com.scanngo.models.OrderStatus
 
-class OrderAdapter(private val orders: List<Order>) :
+class OrderAdapter(private var orders: List<Order>) :
     RecyclerView.Adapter<OrderAdapter.ViewHolder>() {
+
+    fun updateOrders(newOrders: List<Order>) {
+        this.orders = newOrders
+        notifyDataSetChanged()
+    }
 
     inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvOrderId: TextView    = view.findViewById(R.id.tvOrderId)
@@ -62,14 +67,19 @@ class OrderAdapter(private val orders: List<Order>) :
             }
         }
 
-        holder.btnQR.setOnClickListener {
-            ctx.startActivity(Intent(ctx, QRExitPassActivity::class.java).apply {
-                putExtra("ORDER_ID", order.id)
-                putExtra("AMOUNT", order.totalAmount)
-                putExtra("STORE", order.storeName)
-                putExtra("ITEMS", order.itemCount)
-            })
+        val clickListener = View.OnClickListener {
+            if (order.status != OrderStatus.CANCELLED) {
+                ctx.startActivity(Intent(ctx, QRExitPassActivity::class.java).apply {
+                    putExtra("ORDER_ID", order.id)
+                    putExtra("AMOUNT", order.totalAmount)
+                    putExtra("STORE", order.storeName)
+                    putExtra("ITEMS", order.itemCount)
+                    putExtra("QR_CODE", order.qrCode)
+                })
+            }
         }
+        holder.itemView.setOnClickListener(clickListener)
+        holder.btnQR.setOnClickListener(clickListener)
     }
 
     override fun getItemCount() = orders.size

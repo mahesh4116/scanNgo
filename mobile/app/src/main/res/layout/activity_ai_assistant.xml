@@ -158,7 +158,7 @@
             android:layout_height="48dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:background="@drawable/bg_rounded_box_dark"
+            android:background="@drawable/bg_rounded_box_light"
             android:paddingHorizontal="16dp">
             <EditText
                 android:id="@+id/etMessage"
@@ -168,7 +168,7 @@
                 android:background="@null"
                 android:hint="Ask AI anything..."
                 android:textColorHint="#757575"
-                android:textColor="#FFFFFF"
+                android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="@font/poppins_regular"
                 android:imeOptions="actionSend"

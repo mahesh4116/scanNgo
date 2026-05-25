@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.scanngo.R
 import com.scanngo.network.dto.ProductResponse
 
@@ -34,6 +35,22 @@ class InventoryAdapter(
         holder.tvProductName.text = product.product_name
         holder.tvProductCategoryBarcode.text = "${product.category} | ${product.barcode}"
         holder.tvProductPrice.text = "₹${product.price} (MRP ₹${product.mrp})"
+
+        // Bind image and handle tint/padding dynamically
+        if (!product.product_image.isNullOrBlank()) {
+            holder.ivProductImage.imageTintList = null
+            holder.ivProductImage.setPadding(0, 0, 0, 0)
+            holder.ivProductImage.scaleType = ImageView.ScaleType.CENTER_CROP
+            holder.ivProductImage.load(product.product_image) {
+                placeholder(R.drawable.storefront_illustration)
+                error(R.drawable.storefront_illustration)
+            }
+        } else {
+            holder.ivProductImage.imageTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#FF8C00"))
+            holder.ivProductImage.setPadding(8, 8, 8, 8)
+            holder.ivProductImage.scaleType = ImageView.ScaleType.FIT_CENTER
+            holder.ivProductImage.setImageResource(R.drawable.storefront_illustration)
+        }
 
         // Stock status coloring
         val qty = product.stock_quantity
@@ -64,3 +81,4 @@ class InventoryAdapter(
         notifyDataSetChanged()
     }
 }
+
